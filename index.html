@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
-<title>3D robot face with emotions and chat</title>
+<title>Beerox 3D</title>
 <style>
 :root{box-sizing:border-box;--bg:#f6f5f1;--fg:#1f1f1d;--mut:#6b6a64;--bd:#d6d4cb;--hv:#ebe9e1}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1c1c1a;--fg:#ecebe5;--mut:#9a988f;--bd:#3a3935;--hv:#2a2926}}
@@ -61,7 +61,7 @@ body.typing .keyrow,body.typing .emo{display:none}
 </head>
 <body>
 <div id="app"><div class="col">
-<div class="stage" role="img" aria-label="3D robot head with curly hair"><canvas id="gl"></canvas></div>
+<div class="stage" role="img" aria-label="Beerox, a 3D character with curly hair"><canvas id="gl"></canvas></div>
 <div class="chat" id="chat" hidden>
 <div class="head" id="head"></div>
 <div class="opts"><div class="btns emo" id="btns"></div>
@@ -394,7 +394,7 @@ unlocked=true;}
 ['pointerdown','touchend','click','keydown'].forEach(function(ev){document.addEventListener(ev,unlock,{once:true,passive:true});});
 function voiceOut(text,em){if(!sndEl.checked)return;babble(em,text);}
 var EN2={neutral:'neutro',happy:'felice',sad:'triste',surprised:'sorpreso',listening:'ascolta',thinking:'pensa'};
-var RULES='You are the brain of a cute little robot whose face shows emotions only through its curly hair. Always answer in English, warmly and briefly (two short sentences at most), in a playful, childlike tone, without emojis. Pick the emotion that best fits your reply: neutral, happy, sad, surprised, listening, or thinking. Answer ONLY with a JSON object and nothing else: {"emotion":"...","reply":"..."}';
+var RULES='Your name is Beerox. You are a cute, curious girl with big curly orange hair and one big expressive eye; you are not a robot, so never call yourself a robot or a machine. Your face shows your emotions through your curly hair and your eyes. If someone says hello, asks who you are, or asks about your feelings, your emotions or your hair, start your reply by introducing yourself, for example "Hi, I am Beerox!", and only then talk about your emotions or your hair. In the very first reply of a conversation always begin with "Hi, I am Beerox!". Always answer in English, warmly and briefly (two short sentences at most, plus the introduction when you give it), in a playful, childlike tone, without emojis. Pick the emotion that best fits your reply: neutral, happy, sad, surprised, listening, or thinking. Answer ONLY with a JSON object and nothing else: {"emotion":"...","reply":"..."}';
 var turns=[],busy=false,smp=null,dic=null;
 var chat=document.getElementById('chat'),msgs=document.getElementById('msgs'),inp=document.getElementById('inp'),sendB=document.getElementById('send'),micB=document.getElementById('mic');
 function bub(cls,txt){var d=document.createElement('div');d.className='m '+cls;d.textContent=txt;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d;}
