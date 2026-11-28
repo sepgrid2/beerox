@@ -1,59 +1,94 @@
-Beerox 3D
+# Beerox 3D
 
-Beerox è un personaggio in 3D che vive in una sola pagina HTML. Lei ha i capelli ricci che si muovono, un occhio con la pupilla nera che segue il dito o il mouse, sei emozioni con transizioni fluide e una chat collegata a Gemini. Quando parla, si presenta sempre come Beerox.
+Beerox is a 3D character that lives in a single HTML page. She has curly hair that moves, big eyes, one of them with a black pupil that follows your finger or mouse, six emotions with smooth transitions, and a chat powered by Gemini. Whenever she talks, she introduces herself as Beerox.
 
-Non serve installare niente: è un unico file, index.html (circa 5 MB), con modello 3D e texture già incorporati. Non usa librerie esterne.
+Live page: https://sepgrid2.github.io/beerox/
 
-Cosa fa
-Modello 3D disegnato in WebGL2, ricavato dal file Untitled.glb.
-Capelli animati: oscillazione continua, inerzia (ritardano e rimbalzano quando la testa si muove) e un movimento diverso per ogni emozione (saltano, cadono, si gonfiano, si inclinano).
-Sei emozioni: Neutral, Happy, Sad, Surprised, Listening, Thinking. Ognuna ha una posa della testa, uno sguardo, palpebre e dimensione della pupilla propri. Il passaggio da una all'altra è una dissolvenza di circa mezzo secondo, con uno scossone ai capelli.
-Occhi: la pupilla segue il mouse o il tocco, resta sempre dentro l'occhio, e l'occhio sbatte le palpebre ogni tanto.
-Chat con Beerox tramite Gemini. Lei risponde sempre al femminile e non si definisce mai un robot: nella prima risposta, o quando le chiedi chi è, delle sue emozioni o dei suoi capelli, comincia con "Hi, I am Beerox!" e poi continua. Mentre pensa o risponde, cambia emozione da solo.
-Suoni: un mugolio ("babble") diverso per ogni emozione e per le risposte. L'icona dell'altoparlante accanto alla casella di testo li attiva o spegne.
-Dettatura con il pulsante Speak, dove il browser la supporta.
-Come usarlo
-Apri index.html in un browser moderno (Safari, Chrome, Edge, Firefox).
-Tocca una icona di emozione per cambiare lo stato.
-Per chiacchierare, scrivi la chiave Gemini nel campo "Gemini API" e premi Save. Poi scrivi un messaggio e premi Send.
-Chiave Gemini
+There is nothing to install. The whole project is one file, `index.html` (about 5 MB), with the 3D model and texture embedded inside. It uses no external libraries.
 
-La chiave si ottiene gratis da Google AI Studio. Viene salvata solo nel browser di chi la inserisce (nello spazio locale del browser) e va direttamente a Google: non è scritta nel file e non passa da nessun altro server. Il modello predefinito è gemini-flash-lite-latest: puoi cambiarlo nel campo accanto alla chiave.
+## What she does
 
-Pubblicarlo su GitHub Pages
-Crea un repository e carica il file con il nome index.html.
-Vai in Settings, poi Pages, scegli "Deploy from a branch", ramo main, cartella / (root), e salva.
-Dopo uno o due minuti il sito è su https://tuonome.github.io/nome-repo/.
-Su iPhone, in Safari, usa Condividi e "Aggiungi alla schermata Home" per averlo come app.
+- **3D model** rendered with WebGL2, built from the original `Untitled.glb` file.
+- **Animated hair**: a constant sway, inertia (the curls lag behind and bounce when the head moves) and a different hair movement for each emotion.
+- **Six emotions**: Neutral, Happy, Sad, Surprised, Listening, Thinking. Each one has its own head pose, gaze, eyelids and pupil size. Switching between them is a cross-fade of about half a second, with a small kick to the hair.
+  - **Sad**: the curls on the sides stretch downward and hang toward the shoulders, while the face keeps its size.
+- **Eyes**: the pupil follows the mouse or touch, always stays inside the eye, and she blinks from time to time.
+- **Chat** with Beerox through Gemini. She always answers as a girl and never calls herself a robot. In her first reply, or when you ask who she is or about her emotions or hair, she starts with "Hi, I am Beerox!" and goes on from there. While she thinks or replies, her emotion changes by itself.
+- **Sound**: a babble sound that is different for each emotion and for her replies. The speaker icon next to the text box turns sound on or off.
+- **Voice input** with the Speak button, where the browser supports dictation.
+- **Emotion buttons** are six icons with small labels. The active one is highlighted in orange.
 
-Nota: con GitHub Pages il sito è pubblico anche se il repository è privato (salvo piani Enterprise). Per un accesso con password si possono usare Cloudflare Pages con Access o Netlify con password.
+## How to use it
 
-Telefono e riquadri incorporati (Canva e simili)
-Tema scuro automatico sui telefoni, con testi più grandi e chiari.
-Tastiera: aperto direttamente nel browser, l'immagine resta ferma in alto e solo la casella di testo sale con la tastiera. Toccando l'immagine, la tastiera si chiude. Con la tastiera aperta pulsanti e chiave Gemini si nascondono per lasciare spazio ai messaggi.
-Dentro un riquadro (iframe) il browser non comunica l'altezza della tastiera. Su telefono la pagina usa quindi un layout compatto: immagine più piccola, messaggi, casella di testo, e sotto pulsanti e chiave. Il comportamento dipende da come l'app che ospita la pagina gestisce la tastiera.
-Suono su iPhone: l'audio parte dopo il primo tocco sulla pagina. Con l'interruttore del silenzioso attivo alcuni iPhone possono zittire la pagina. Se non senti niente, controlla l'interruttore, il volume e l'icona dell'altoparlante.
-Come è fatto
+1. Open `index.html` in a modern browser (Safari, Chrome, Edge, Firefox), or open the live page above.
+2. Tap an emotion icon to change her state.
+3. To chat, type your Gemini API key in the "Gemini API key" field and press Save. Then write a message and press Send.
 
-Tutto è in index.html:
+### Gemini API key
 
-Modello: geometria compatta (posizioni, normali, UV, indici) più texture JPEG, codificati in base64. La testa con i capelli è una sola mesh; i due occhi e la pupilla sono oggetti separati.
-Capelli: lo shader sposta i vertici con due livelli di onde (grandi e lente, più una vibrazione piccola per ogni ricciolo). I ricci esterni si muovono più di quelli vicini alla testa, e vicino agli occhi molto meno, per non coprirli. Una molla simula l'inerzia.
-Palpebre: dipinte sulle sfere degli occhi dallo shader.
-Emozioni: parametri per stato (posa, capelli, occhi) uniti con una dissolvenza.
-Audio: sintesi con Web Audio (nessun file audio), con amplificatore e limitatore.
-Cose che si possono modificare
+You can get a free key from Google AI Studio. The key is saved only in the browser of whoever enters it (in the browser's local storage) and goes directly to Google. It is not written in the file and does not pass through any other server. The default model is `gemini-flash-lite-latest`; you can change it in the field next to the key.
 
-Nel codice dentro index.html:
+## Publish on GitHub Pages
 
-PUPIL_EYE: quale occhio ha la pupilla (1 = a destra dello schermo, 0 = a sinistra).
-Il limite dello sguardo: il valore .52 nella riga che calcola L, per far muovere la pupilla di più o di meno.
-La variazione di grandezza della faccia tra emozioni: il fattore .2 nella scala della testa. A 0 la faccia non cambia mai dimensione.
-I parametri delle emozioni: l'oggetto P (ampiezza capelli, caduta, sguardo, palpebre, pupilla) e la funzione pose (movimento della testa).
-Il modello Gemini predefinito: gemini-flash-lite-latest.
-La personalità di Beerox: il testo RULES nel codice, che dice a Gemini come si chiama, come parla e quando deve presentarsi.
-Limiti noti
-Serve WebGL2 (tutti i browser moderni).
-Il modello non ha ossa né forme di animazione: i capelli si muovono solo tramite lo shader, quindi non hanno una fisica reale.
-La voce è solo il "babble": non legge le risposte a parole.
-Dentro app di terze parti (Canva e simili) tastiera e audio dipendono da come l'app incorpora la pagina.
+1. Create a repository and upload the files to the main folder: `index.html`, `preview.png`, `icon-180.png`, `favicon.png` and `README.md`. The page file must be named `index.html`.
+2. Go to Settings, then Pages. Choose "Deploy from a branch", branch `main`, folder `/ (root)`, and save. (If you picked the "Static HTML" workflow instead, set the source to "GitHub Actions" and wait for the job in the Actions tab to turn green.)
+3. After a minute or two the site is live at `https://YOUR-USER.github.io/YOUR-REPO/`.
+4. On iPhone, open it in Safari, tap Share, then "Add to Home Screen" to use it like an app.
+
+Note: with GitHub Pages the site is public even if the repository is private (except on Enterprise plans). For password protection you can use Cloudflare Pages with Access, or Netlify with a password.
+
+### Link preview and icons
+
+The page includes the tags needed for link previews and icons:
+
+- `preview.png` (1200 x 630) is the image shown when the link is shared, for example on WhatsApp.
+- `icon-180.png` is the icon for the iPhone home screen, and `favicon.png` is the browser tab icon.
+- The tags in `index.html` point to the live address above. If you publish on another address, change the `og:url` and `og:image` lines in the `<head>`.
+- WhatsApp remembers the first preview it saw for a link for a long time. To force a refresh, add `?v=2` to the end of the link.
+
+## Embedding in other sites
+
+- **Plain iframe** (for example on Wix, with an "Embed a site" or "Embed code" element):
+
+  ```html
+  <iframe src="https://sepgrid2.github.io/beerox/" width="100%" height="100%" style="border:0" allow="autoplay; microphone"></iframe>
+  ```
+
+  A size of about 460 x 700 pixels works well on desktop. The microphone (Speak) may be blocked inside a frame depending on the host.
+- **Canva**: in a Canva Website, use Elements, then Embed, and paste the live link. The frame is interactive only when the site is published or previewed.
+
+## Phone and embedded frames
+
+- **Dark theme** on phones, with larger and brighter text.
+- **Keyboard**: opened directly in the browser, the image stays fixed at the top and only the text box rises with the keyboard. Tapping the image closes the keyboard. While typing, the emotion icons and the API key box hide to leave room for the messages.
+- **Inside a frame (iframe)** the browser cannot tell the page how tall the keyboard is. On touch devices the page therefore uses a compact layout: smaller image, messages, text box, and below them the emotion icons and the key box. On desktop a frame uses the normal layout.
+- **Sound on iPhone**: audio starts after the first tap on the page. With the silent switch on, some iPhones can mute the page. If you hear nothing, check the switch, the volume and the speaker icon.
+
+## How it is built
+
+Everything is in `index.html`:
+
+- **Model**: compact geometry (positions, normals, UVs, indices) plus a JPEG texture, encoded in base64. The head and hair are one mesh; the two eyes and the pupil are separate objects.
+- **Hair**: the shader moves the vertices with two layers of waves (large and slow, plus a small vibration for each curl). Outer curls move more than the ones near the head, and curls near the eyes move much less so they do not cover them. A spring simulates inertia. A per-vertex weight, computed from the color of the texture, tells hair apart from the head so the face never deforms.
+- **Eyelids**: painted on the eye spheres by the shader.
+- **Emotions**: parameters for each state (pose, hair, eyes) blended with a cross-fade.
+- **Audio**: synthesis with Web Audio (no audio files), with a gain stage and a limiter.
+
+## Things you can change
+
+In the code inside `index.html`:
+
+- `PUPIL_EYE`: which eye has the pupil (`1` = right side of the screen, `0` = left side).
+- The gaze limit: the value `.52` in the line that computes `L`, to let the pupil move more or less.
+- How much the face changes size between emotions: the `.2` factor in the head scale. At `0` the face never changes size.
+- How long the curls get in the Sad state: the `0.75` factor and the `0.22` cap in the line that computes `hang`.
+- The emotion parameters: the `P` object (hair amplitude, droop, gaze, eyelids, pupil, curl length) and the `pose` function (head movement).
+- The default Gemini model: `gemini-flash-lite-latest`.
+- Beerox's personality: the `RULES` text, which tells Gemini her name, how she speaks and when to introduce herself.
+
+## Known limits
+
+- WebGL2 is required (all modern browsers).
+- The model has no bones or morph targets, so the hair moves only through the shader and has no real physics. The long curls in the Sad state are the existing curls stretched downward, not true spirals.
+- The voice is only the babble: she does not read her replies aloud.
+- Inside third-party apps (Canva and similar) the keyboard, sound and microphone depend on how the app embeds the page.
