@@ -77,7 +77,7 @@ body.typing .keyrow,body.typing .emo{display:none}
 <div class="chat" id="chat" hidden>
 <div class="head" id="head"></div>
 <div class="opts"><div class="btns emo" id="btns"></div>
-<div class="row keyrow" id="keybox" hidden><input type="password" id="gkey" placeholder="Gemini API key" aria-label="Gemini API key" autocomplete="off"><input type="text" id="gmodel" value="gemini-flash-latest" aria-label="Gemini model" style="max-width:150px;flex:none"><button id="gsave">Save</button></div>
+
 </div>
 <div class="msgs" id="msgs" aria-live="polite"></div>
 <div class="dock">
@@ -484,10 +484,7 @@ async function geminiAsk(m){
     })
   };
 }
-var model=lsGet('gmodel')||'gemini-flash-lite-latest';
-var body={systemInstruction:{parts:[{text:m[0].content}]},contents:m.slice(1).map(function(x){return{role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]};}),generationConfig:{responseMimeType:'application/json',temperature:0.9}};
-var res;
-try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});}catch(e){throw{code:'network'};}
+
 if(!res.ok)throw{code:res.status===429?'rate_limited':(res.status===400||res.status===403||res.status===404)?'bad_key':'error'};
 var j=await res.json();var c0=((j.candidates||[])[0]||{}).content;
 return{text:c0&&c0.parts?c0.parts.map(function(p){return p.text||'';}).join(''):''};
