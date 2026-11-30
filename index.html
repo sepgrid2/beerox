@@ -451,7 +451,39 @@ if(c==='network')return 'No connection to Gemini. Check your internet.';
 return 'I can’t answer right now.';
 }
 async function geminiAsk(m){
-var key=lsGet('gkey');if(!key)throw{code:'no_key'};
+  var res;
+
+  try {
+    res = await fetch(
+      'https://beerox.s-khoshsokhan.workers.dev/chat',
+      {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          project: 'beerox',
+          messages: m.slice(1)
+        })
+      }
+    );
+  } catch(e) {
+    throw {code:'network'};
+  }
+
+  if(!res.ok) {
+    throw {code: res.status === 429 ? 'rate_limited' : 'error'};
+  }
+
+  var j = await res.json();
+
+  return {
+    text: j.text || JSON.stringify({
+      emotion: j.emotion || 'neutral',
+      reply: j.reply || ''
+    })
+  };
+}
 var model=lsGet('gmodel')||'gemini-flash-lite-latest';
 var body={systemInstruction:{parts:[{text:m[0].content}]},contents:m.slice(1).map(function(x){return{role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]};}),generationConfig:{responseMimeType:'application/json',temperature:0.9}};
 var res;
@@ -469,7 +501,10 @@ gmodel.value=lsGet('gmodel')||'gemini-flash-lite-latest';
 (async function(){
 var viaClaude=false;
 try{if(window.claude){smp=await claude.use('sample');viaClaude=!!smp;}}catch(e){}
-if(!smp){smp=geminiAsk;keybox.hidden=!!lsGet('gkey');}
+if(!smp){
+  smp=geminiAsk;
+  keybox.hidden=true;
+}
 chat.hidden=false;
 try{if(viaClaude)dic=await claude.use('dictation');}catch(e){}
 if(dic){
