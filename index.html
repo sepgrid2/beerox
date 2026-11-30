@@ -122,7 +122,13 @@ var VS='#version 300 es\nprecision highp float;precision highp int;\n'+
 ' float up=smoothstep(-0.05,0.35,pos.y);\n'+
 ' vec3 disp=(w1*0.014+w2*0.0045)*uHairA.x*mob;\n'+
 ' disp+=vec3(0.0,-1.0,0.0)*uHairA.y*0.07*mob*(0.4+0.6*up);\n'+
-' disp-=rel*uHairA.y*0.10*mob;\n'+
+' disp-=rel*uHairA.y*0.03*mob;\n'+
+' float lw=aHw*smoothstep(0.10,0.30,length(pos.xz-C.xz))*smoothstep(0.07,0.24,distance(pos,vec3(0.0,0.06,0.26)));\n'+
+' lw*=(1.0-0.6*smoothstep(0.30,0.42,length(pos.xz-C.xz)))*(1.0-smoothstep(0.08,0.22,pos.z));\n'+
+' float hang=max(0.30-pos.y,0.0);\n'+
+' disp.y-=min(hang*uHairB.w*0.75,0.22)*lw;\n'+
+' disp.x-=pos.x*0.10*uHairB.w*lw;\n'+
+' disp.x+=sin(t*1.1+pos.y*3.0+pos.z*7.0)*0.012*uHairB.w*lw*min(hang*3.0,1.0);\n'+
 ' disp+=vec3(0.0,1.0,0.0)*uHairA.z*0.045*mob;\n'+
 ' disp+=dir*uHairA.w*0.05*mob;\n'+
 ' disp.y+=rel.y*uHairB.x*mob;\n'+
@@ -212,7 +218,7 @@ function resize(){var r=cv.getBoundingClientRect(),d=Math.min(window.devicePixel
 window.addEventListener('resize',resize);if(window.ResizeObserver)new ResizeObserver(resize).observe(cv);resize();
 
 /* ---- state animation: same keyframes the old CSS used, now driving a 3D head ---- */
-var F=['tx','ty','rz','sx','sy','amp','droop','lift','spread','stretch','breathe','lean','lidTop','lidBot','lidTilt','eyeS','pupil','gx','gy'];
+var F=['tx','ty','rz','sx','sy','amp','droop','lift','spread','stretch','breathe','lean','lidTop','lidBot','lidTilt','eyeS','pupil','gx','gy','long'];
 var I={};F.forEach(function(k,i){I[k]=i;});
 var DEG=Math.PI/180;
 function sm(x){return x*x*(3-2*x);}
@@ -222,7 +228,7 @@ function alt(t,d){var p=(t/d)%2;return p>1?2-p:p;}
 function pose(k,t,o){var r;
  if(k==='neutro'){var p=.5-.5*Math.cos(2*Math.PI*t/3.6);r=[0,.01*p,0,1+.012*p,1+.012*p];}
  else if(k==='felice'){r=kf([[0,0,0,0,1,1],[.3,0,.06,0,.99,1.03],[.55,0,0,0,1.02,.97],[.75,0,.02,0,1,1],[1,0,0,0,1,1]],(t%.75)/.75);}
- else if(k==='triste'){var u=alt(t,2.4);u=1-(1-u)*(1-u);r=kf([[0,0,0,0,1,1],[.25,0,-.03,.6*DEG,.985,.985],[1,0,-.04,1.4*DEG,.985,.985]],u);}
+ else if(k==='triste'){var u=alt(t,2.4);u=1-(1-u)*(1-u);r=kf([[0,0,0,0,1,1],[.25,0,-.015,.6*DEG,1,1],[1,0,-.02,1.4*DEG,1,1]],u);}
  else if(k==='sorpreso'){if(t<.7){var u=1-Math.pow(1-t/.7,2);r=kf([[0,0,0,0,1,1],[.12,0,.05,0,1.1,1.1],[.28,0,.03,1.5*DEG,1.06,1.06],[.44,0,.04,-1.5*DEG,1.07,1.07],[1,0,.03,0,1.06,1.06]],u);}
   else{var a=alt(t-.7,.09)*2-1;r=[.005*a,.03,.4*DEG*a,1.06,1.06];}}
  else if(k==='ascolta'){var u=sm(alt(t,2.6));r=kf([[0,0,0,0,1,1],[.45,.025,0,-2.6*DEG,1,1],[.6,.025,.01,-2.6*DEG,1,1],[1,.025,0,-2.6*DEG,1,1]],u);}
@@ -230,13 +236,13 @@ function pose(k,t,o){var r;
  for(var i=0;i<5;i++)o[i]=r[i];}
 /* static params: amp droop lift spread stretch breathe lean lidTop lidBot lidTilt eyeS pupil gx gy */
 var P={
- neutro:[.55,0,0,0,0,0,0,.62,-.9,0,1,1,0,0],
- felice:[1.1,0,1,.3,0,0,0,.72,-.45,0,1,1.3,0,.05],
- triste:[.3,1,0,0,0,0,0,.2,-.9,.55,.95,.85,0,-.35],
- sorpreso:[.9,0,.5,1,.1,0,0,.96,-.96,0,1.08,.55,0,0],
- ascolta:[.6,0,.2,0,0,0,1,.66,-.9,0,1,1.5,.45,.2],
- pensa:[.5,0,0,0,0,0,-.3,.42,-.9,0,1,.9,.45,.45]};
-function evalState(k,t,o){pose(k,t,o);var p=P[k];for(var i=0;i<14;i++)o[5+i]=p[i];
+ neutro:[.55,0,0,0,0,0,0,.62,-.9,0,1,1,0,0,0],
+ felice:[1.1,0,1,.3,0,0,0,.72,-.45,0,1,1.3,0,.05,0],
+ triste:[.3,.35,0,0,0,0,0,.2,-.9,.55,1,.9,0,-.35,1],
+ sorpreso:[.9,0,.5,1,.1,0,0,.96,-.96,0,1.08,.55,0,0,0],
+ ascolta:[.6,0,.2,0,0,0,1,.66,-.9,0,1,1.5,.45,.2,0],
+ pensa:[.5,0,0,0,0,0,-.3,.42,-.9,0,1,.9,.45,.45,0]};
+function evalState(k,t,o){pose(k,t,o);var p=P[k];for(var i=0;i<15;i++)o[5+i]=p[i];
  if(k==='neutro')o[I.breathe]=.02*(.5-.5*Math.cos(2*Math.PI*t/3.6));}
 var snap=new Float64Array(F.length),B=new Float64Array(F.length),out=new Float64Array(F.length),cp=new Float64Array(F.length),cv5=new Float64Array(5);
 var st=0,bl=1,tnow=0;
@@ -449,7 +455,8 @@ var key=lsGet('gkey');if(!key)throw{code:'no_key'};
 var model=lsGet('gmodel')||'gemini-flash-lite-latest';
 var body={systemInstruction:{parts:[{text:m[0].content}]},contents:m.slice(1).map(function(x){return{role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]};}),generationConfig:{responseMimeType:'application/json',temperature:0.9}};
 var res;
-try{res=await fetch('https://beerox.s-khoshsokhan.workers.dev/chat',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});}catch(e){throw{code:'network'};}
+try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});}catch(e){throw{code:'network'};}
+if(!res.ok)throw{code:res.status===429?'rate_limited':(res.status===400||res.status===403||res.status===404)?'bad_key':'error'};
 var j=await res.json();var c0=((j.candidates||[])[0]||{}).content;
 return{text:c0&&c0.parts?c0.parts.map(function(p){return p.text||'';}).join(''):''};
 }
