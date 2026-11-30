@@ -297,7 +297,7 @@ function frame(ts){
  gl.viewport(0,0,cv.width,cv.height);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.useProgram(prog);
  gl.uniformMatrix4fv(U.uVP,false,VP);gl.uniform1f(U.uT,tnow);gl.uniform3f(U.uCam,CAM[0],CAM[1],CAM[2]);gl.uniform3fv(U.uSkin,[.93,.58,.17]);
  gl.uniform4f(U.uHairA,cp[I.amp]*m,cp[I.droop],cp[I.lift]*m,cp[I.spread]*m);
- gl.uniform4f(U.uHairB,cp[I.stretch],cp[I.breathe],cp[I.lean],0);
+ gl.uniform4f(U.uHairB,cp[I.stretch],cp[I.breathe],cp[I.lean],cp[I.long]);
  gl.uniform3f(U.uSpring,spx*m,spy*m,0);
  gl.uniform4f(U.uH1,cp[0]*m,cp[1]*m,cp[2]*m,gz.x*.22*gain[cur]);
  gl.uniform4f(U.uH2,gz.y*.12*gain[cur],1+(cp[3]-1)*m*.2,1+(cp[4]-1)*m*.2,0);
@@ -455,7 +455,7 @@ var key=lsGet('gkey');if(!key)throw{code:'no_key'};
 var model=lsGet('gmodel')||'gemini-flash-lite-latest';
 var body={systemInstruction:{parts:[{text:m[0].content}]},contents:m.slice(1).map(function(x){return{role:x.role==='assistant'?'model':'user',parts:[{text:x.content}]};}),generationConfig:{responseMimeType:'application/json',temperature:0.9}};
 var res;
-try{res=await fetch('https://beerox.s-khoshsokhan.workers.dev/chat'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});}catch(e){throw{code:'network'};}
+try{res=await fetch('https://generativelanguage.googleapis.com/v1beta/models/'+encodeURIComponent(model)+':generateContent',{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(body)});}catch(e){throw{code:'network'};}
 if(!res.ok)throw{code:res.status===429?'rate_limited':(res.status===400||res.status===403||res.status===404)?'bad_key':'error'};
 var j=await res.json();var c0=((j.candidates||[])[0]||{}).content;
 return{text:c0&&c0.parts?c0.parts.map(function(p){return p.text||'';}).join(''):''};
